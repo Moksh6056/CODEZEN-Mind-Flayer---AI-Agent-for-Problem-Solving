@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mind Flayer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="nav-icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle menu" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-container">
+                    <div class="logo-icon-small">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="navLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="50" cy="20" r="8" fill="url(#navLogoGradient)"/>
+                            <circle cx="20" cy="50" r="8" fill="url(#navLogoGradient)"/>
+                            <circle cx="80" cy="50" r="8" fill="url(#navLogoGradient)"/>
+                            <circle cx="35" cy="80" r="8" fill="url(#navLogoGradient)"/>
+                            <circle cx="65" cy="80" r="8" fill="url(#navLogoGradient)"/>
+                            <line x1="50" y1="20" x2="20" y2="50" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                            <line x1="50" y1="20" x2="80" y2="50" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                            <line x1="20" y1="50" x2="35" y2="80" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                            <line x1="20" y1="50" x2="65" y2="80" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                            <line x1="80" y1="50" x2="35" y2="80" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                            <line x1="80" y1="50" x2="65" y2="80" stroke="url(#navLogoGradient)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text-small">MIND FLAYER</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="notifications-wrapper">
+                    <button class="nav-icon-btn" id="notificationsBtn" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                    <!-- Notifications Dropdown -->
+                    <div class="notifications-dropdown" id="notificationsDropdown" role="menu" aria-label="Notifications" aria-hidden="true">
+                        <div class="notifications-header">
+                            <h3>Notifications</h3>
+                            <button type="button" class="mark-all-read" id="markAllReadBtn">Mark all as read</button>
+                        </div>
+                        <div class="notifications-list" id="notificationsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                        <div class="notifications-footer">
+                            <a href="#">View All Notifications</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="nav-icon-btn" id="settingsBtn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <div class="user-profile" id="userProfile">
+                    <img src="" alt="User" id="userAvatar" class="user-avatar">
+                    <span class="user-name" id="userName">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                
+                <!-- User Dropdown Menu -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-header">
+                        <img src="" alt="User" id="dropdownAvatar" class="dropdown-avatar">
+                        <div>
+                            <div class="dropdown-name" id="dropdownName">User</div>
+                            <div class="dropdown-email" id="dropdownEmail">user@example.com</div>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <button type="button" class="dropdown-item dropdown-item-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sign out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar overlay (when sidebar is open) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <button class="new-analysis-btn" id="newAnalysisBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>New Analysis</span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>Recent</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <span>Templates</span>
+                </div>
+                <a href="#" class="template-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Business Strategy</span>
+                </a>
+                <a href="#" class="template-item">
+                    <i class="fas fa-code"></i>
+                    <span>Code Review</span>
+                </a>
+                <a href="#" class="template-item">
+                    <i class="fas fa-flask"></i>
+                    <span>Research Analysis</span>
+                </a>
+                <a href="#" class="template-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Custom</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <span>Recent Analyses</span>
+                </div>
+                <div id="recentAnalyses" class="recent-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content-dashboard">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-text">
+                    <h1>Welcome back, <span class="gradient-text" id="welcomeName">User</span>!</h1>
+                    <p>Ready to harness the power of the hive mind?</p>
+                </div>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">47</div>
+                            <div class="stat-label">Analyses Run</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">23h</div>
+                            <div class="stat-label">Time Saved</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">312</div>
+                            <div class="stat-label">Insights Generated</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Start Section -->
+            <section class="quick-start-section">
+                <h2>Quick Start</h2>
+                <p class="section-subtitle">Choose a template or start from scratch</p>
+                
+                <div class="quick-start-grid">
+                    <div class="quick-start-card" data-template="business">
+                        <div class="card-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Business Strategy</h3>
+                        <p>Market analysis, competitive research, and strategic planning</p>
+                        <button class="card-btn">
+                            <span>Start Analysis</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-start-card" data-template="code">
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Code Review</h3>
+                        <p>Architecture analysis, security audit, and optimization suggestions</p>
+                        <div class="card-actions">
+                            <button class="card-btn primary" data-action="start" data-template="code">
+                                <span>Start Analysis</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="button" class="card-btn secondary demo-btn" data-action="demo" data-template="code">
+                                Try Demo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-start-card" data-template="research">
+                        <div class="card-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Research Analysis</h3>
+                        <p>Literature review, methodology critique, and gap identification</p>
+                        <button class="card-btn">
+                            <span>Start Analysis</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-start-card" data-template="custom">
+                        <div class="card-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Custom Analysis</h3>
+                        <p>Build your own agent team for any complex problem</p>
+                        <button class="card-btn">
+                            <span>Start Analysis</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity Section -->
+            <section class="recent-activity-section">
+                <div class="section-header-row">
+                    <h2>Recent Activity</h2>
+                    <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="activity-list" id="activityList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal-backdrop" id="settingsModalBackdrop" aria-hidden="true">
+        <div class="settings-modal" id="settingsModal" role="dialog" aria-labelledby="settingsModalTitle" aria-modal="true">
+            <div class="settings-modal-header">
+                <h2 id="settingsModalTitle"><i class="fas fa-cog"></i> Settings</h2>
+                <button type="button" class="settings-modal-close" id="settingsModalClose" aria-label="Close settings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-modal-body">
+                <nav class="settings-sidebar" aria-label="Settings sections">
+                    <button type="button" class="settings-tab active" data-tab="profile" aria-selected="true">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="appearance">
+                        <i class="fas fa-palette"></i>
+                        <span>Appearance</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="agents">
+                        <i class="fas fa-robot"></i>
+                        <span>Agents</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="privacy">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Privacy & Security</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & About</span>
+                    </button>
+                </nav>
+                <div class="settings-content">
+                    <!-- Profile Tab -->
+                    <div class="settings-panel active" id="panel-profile" data-panel="profile">
+                        <h3>Profile</h3>
+                        <div class="settings-form">
+                            <div class="avatar-upload">
+                                <div class="avatar-preview" id="profileAvatarPreview">
+                                    <img src="" alt="Avatar" id="profileAvatarImg">
+                                </div>
+                                <input type="file" id="profileAvatarInput" accept="image/*" class="sr-only" aria-label="Upload avatar">
+                                <button type="button" class="btn-secondary btn-sm" id="profileAvatarBtn">Change Avatar</button>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileDisplayName">Display Name</label>
+                                <input type="text" id="profileDisplayName" placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" placeholder="your@email.com" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileBio">Bio</label>
+                                <textarea id="profileBio" rows="3" placeholder="Tell us about yourself"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileJobTitle">Job Title</label>
+                                <input type="text" id="profileJobTitle" placeholder="Your role">
+                            </div>
+                            <div class="settings-panel-actions">
+                                <button type="button" class="btn-secondary" id="settingsCancelBtn">Cancel</button>
+                                <button type="button" class="btn-primary settings-save-btn" data-tab="profile" id="saveProfileBtn">
+                                    <span class="btn-text">Save Changes</span>
+                                    <span class="btn-loading" hidden><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Appearance Tab -->
+                    <div class="settings-panel" id="panel-appearance" data-panel="appearance">
+                        <h3>Appearance</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Theme</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="appearanceDarkMode" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label">Dark Mode</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>Color Scheme</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="colorScheme" value="purple-pink" checked>
+                                        <span class="radio-custom"></span>
+                                        <span>Purple/Pink (Stranger Things)</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="colorScheme" value="blue-cyan">
+                                        <span class="radio-custom"></span>
+                                        <span>Blue/Cyan</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="colorScheme" value="green-teal">
+                                        <span class="radio-custom"></span>
+                                        <span>Green/Teal</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="colorScheme" value="red-orange">
+                                        <span class="radio-custom"></span>
+                                        <span>Red/Orange</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appearanceFontSize">Font Size: <span id="fontSizeLabel">Medium</span></label>
+                                <input type="range" id="appearanceFontSize" min="0" max="2" value="1" step="1" aria-valuetext="Medium">
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="appearanceReduceAnimations">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Reduce Animations</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="appearanceCompactView">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Compact View</span>
+                            </label>
+                            <div class="settings-panel-actions">
+                                <button type="button" class="btn-secondary" id="settingsCancelBtnAppearance">Cancel</button>
+                                <button type="button" class="btn-primary settings-save-btn" data-tab="appearance" id="saveAppearanceBtn">
+                                    <span class="btn-text">Save Changes</span>
+                                    <span class="btn-loading" hidden><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Agents Tab -->
+                    <div class="settings-panel" id="panel-agents" data-panel="agents">
+                        <h3>Agent Preferences</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="agentDefaultTeam">Default Agent Team</label>
+                                <select id="agentDefaultTeam">
+                                    <option value="quick">Quick (3 agents)</option>
+                                    <option value="standard" selected>Standard (5 agents)</option>
+                                    <option value="comprehensive">Comprehensive (7 agents)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Response Style</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="responseStyle" value="concise">
+                                        <span class="radio-custom"></span>
+                                        <span>Concise</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="responseStyle" value="detailed" checked>
+                                        <span class="radio-custom"></span>
+                                        <span>Detailed</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="responseStyle" value="academic">
+                                        <span class="radio-custom"></span>
+                                        <span>Academic</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="agentDebateMode" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Enable Debate Mode</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="agentShowConfidence" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Show Confidence Scores</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="agentShowSources" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Show Sources</span>
+                            </label>
+                            <div class="form-group">
+                                <label>Active Agents</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-option"><input type="checkbox" name="activeAgent" value="researcher" checked> Researcher</label>
+                                    <label class="checkbox-option"><input type="checkbox" name="activeAgent" value="analyst" checked> Analyst</label>
+                                    <label class="checkbox-option"><input type="checkbox" name="activeAgent" value="strategist" checked> Strategist</label>
+                                    <label class="checkbox-option"><input type="checkbox" name="activeAgent" value="critic" checked> Critic</label>
+                                    <label class="checkbox-option"><input type="checkbox" name="activeAgent" value="synthesizer" checked> Synthesizer</label>
+                                </div>
+                            </div>
+                            <div class="settings-panel-actions">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="button" class="btn-primary settings-save-btn" data-tab="agents">
+                                    <span class="btn-text">Save Changes</span>
+                                    <span class="btn-loading" hidden><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Notifications Tab -->
+                    <div class="settings-panel" id="panel-notifications" data-panel="notifications">
+                        <h3>Notifications</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Email Notifications</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-option"><input type="checkbox" id="notifEmailAnalysis" checked> Analysis completed</label>
+                                    <label class="checkbox-option"><input type="checkbox" id="notifEmailFeatures" checked> New features</label>
+                                    <label class="checkbox-option"><input type="checkbox" id="notifEmailWeekly"> Weekly summary</label>
+                                    <label class="checkbox-option"><input type="checkbox" id="notifEmailMarketing"> Marketing updates</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>In-App Notifications</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-option"><input type="checkbox" id="notifInAppInsights" checked> Agent insights ready</label>
+                                    <label class="checkbox-option"><input type="checkbox" id="notifInAppConflicts" checked> Conflicts detected</label>
+                                    <label class="checkbox-option"><input type="checkbox" id="notifInAppUpdates"> System updates</label>
+                                </div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notifSound" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Notification Sound</span>
+                            </label>
+                            <div class="settings-panel-actions">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="button" class="btn-primary settings-save-btn" data-tab="notifications">
+                                    <span class="btn-text">Save Changes</span>
+                                    <span class="btn-loading" hidden><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Privacy Tab -->
+                    <div class="settings-panel" id="panel-privacy" data-panel="privacy">
+                        <h3>Privacy & Security</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Active Sessions</label>
+                                <p class="form-hint">Current device: This browser</p>
+                                <button type="button" class="btn-secondary" id="signOutAllDevicesBtn">Sign out all other devices</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Data Management</label>
+                                <button type="button" class="btn-secondary" id="downloadDataBtn">Download My Data</button>
+                                <button type="button" class="btn-danger btn-sm" id="deleteAccountBtn">Delete Account</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Analysis Visibility</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="analysisVisibility" value="private" checked>
+                                        <span class="radio-custom"></span>
+                                        <span>Private (only me)</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="analysisVisibility" value="team">
+                                        <span class="radio-custom"></span>
+                                        <span>Team (shared workspace)</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="analysisVisibility" value="public">
+                                        <span class="radio-custom"></span>
+                                        <span>Public (searchable)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="settings-panel-actions">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="button" class="btn-primary settings-save-btn" data-tab="privacy">
+                                    <span class="btn-text">Save Changes</span>
+                                    <span class="btn-loading" hidden><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Help Tab -->
+                    <div class="settings-panel" id="panel-help" data-panel="help">
+                        <h3>Help & About</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Quick Links</label>
+                                <div class="help-links">
+                                    <a href="#" class="help-link" target="_blank" rel="noopener"><i class="fas fa-book"></i> Documentation</a>
+                                    <a href="#" class="help-link" target="_blank" rel="noopener"><i class="fas fa-video"></i> Video Tutorials</a>
+                                    <button type="button" class="help-link help-link-btn" id="keyboardShortcutsBtn"><i class="fas fa-keyboard"></i> Keyboard Shortcuts</button>
+                                    <a href="#" class="help-link" target="_blank" rel="noopener"><i class="fas fa-users"></i> Community Forum</a>
+                                    <a href="mailto:support@mindflayer.app" class="help-link"><i class="fas fa-envelope"></i> Contact Support</a>
+                                </div>
+                            </div>
+                            <div class="form-group about-info">
+                                <p><strong>Version:</strong> 1.0.0</p>
+                                <p>Made with ❤️ for CodeZen 2.0</p>
+                                <a href="#">Terms of Service</a> · <a href="#">Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="shortcuts-modal-backdrop" id="shortcutsModalBackdrop" aria-hidden="true">
+        <div class="shortcuts-modal" id="shortcutsModal" role="dialog" aria-labelledby="shortcutsModalTitle">
+            <div class="shortcuts-modal-header">
+                <h2 id="shortcutsModalTitle"><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h2>
+                <button type="button" class="settings-modal-close" id="shortcutsModalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="shortcuts-modal-body">
+                <dl class="shortcuts-list">
+                    <dt>ESC</dt><dd>Close modal</dd>
+                    <dt>Ctrl + K</dt><dd>Quick search</dd>
+                    <dt>Ctrl + N</dt><dd>New analysis</dd>
+                    <dt>Ctrl + ,</dt><dd>Open settings</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

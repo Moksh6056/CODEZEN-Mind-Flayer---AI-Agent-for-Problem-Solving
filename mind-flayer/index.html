@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Flayer - AI Multi-Agent Collaboration</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Step into the upside down of innovation with Mind Flayer - AI-powered multi-agent collaboration platform">
+    <meta property="og:title" content="Mind Flayer">
+    <meta property="og:description" content="AI Multi-Agent Collaboration Platform">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Benguiat+Pro:wght@700&family=Creepster&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/intro-enhanced.css">
+</head>
+<body>
+    <!-- Intro Animation Container -->
+    <div id="intro-animation" class="intro-container active">
+        <div class="particles-bg"></div>
+        <div class="stranger-battle">
+            <div class="character eleven">
+                <div class="power-aura eleven-aura"></div>
+                <div class="character-silhouette">
+                    <div class="head"></div>
+                    <div class="body"></div>
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+                <div class="power-beam eleven-beam"></div>
+            </div>
+            
+            <div class="character vecna">
+                <div class="power-aura vecna-aura"></div>
+                <div class="character-silhouette monster">
+                    <div class="head tentacles"></div>
+                    <div class="body"></div>
+                    <div class="arm left claw"></div>
+                    <div class="arm right claw"></div>
+                </div>
+                <div class="power-beam vecna-beam"></div>
+            </div>
+            
+            <div class="energy-clash">
+                <div class="clash-core"></div>
+                <div class="shockwave"></div>
+                <div class="lightning"></div>
+            </div>
+        </div>
+        
+        <div class="logo-transition">
+            <h1 class="stranger-title">MIND FLAYER</h1>
+            <div class="eleven-border"></div>
+            <p class="tagline">Step into the upside down of innovation</p>
+        </div>
+    </div>
+
+    <!-- Main Login Page -->
+    <div id="main-content" class="main-content">
+        <!-- Background Effects -->
+        <div id="particles-js"></div>
+        <div class="gradient-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Neural Network Icon -->
+                        <circle cx="50" cy="20" r="8" fill="url(#logoGradient)"/>
+                        <circle cx="20" cy="50" r="8" fill="url(#logoGradient)"/>
+                        <circle cx="80" cy="50" r="8" fill="url(#logoGradient)"/>
+                        <circle cx="35" cy="80" r="8" fill="url(#logoGradient)"/>
+                        <circle cx="65" cy="80" r="8" fill="url(#logoGradient)"/>
+                        <line x1="50" y1="20" x2="20" y2="50" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <line x1="50" y1="20" x2="80" y2="50" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <line x1="20" y1="50" x2="35" y2="80" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <line x1="20" y1="50" x2="65" y2="80" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <line x1="80" y1="50" x2="35" y2="80" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <line x1="80" y1="50" x2="65" y2="80" stroke="url(#logoGradient)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">MIND FLAYER</h1>
+            </div>
+            <p class="header-tagline">Harness the Hive Mind</p>
+        </header>
+
+        <!-- Login Container -->
+        <main class="login-section">
+            <div class="login-card">
+                <div class="card-glow"></div>
+                
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access the collective intelligence</p>
+                </div>
+
+                <!-- Google Sign In -->
+                <button class="google-btn" id="googleSignIn">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Email Login Form -->
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your.email@example.com"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember">
+                            <span class="checkbox-custom"></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="signup-prompt">
+                    <p>Don't have an account? <a href="#" id="signupLink">Sign up</a></p>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Multi-Agent Intelligence</h3>
+                    <p>Harness specialized AI agents working in concert</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Collaborative Reasoning</h3>
+                    <p>Watch agents debate and synthesize solutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Complex problems solved in minutes, not hours</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Mind Flayer. Built for CodeZen 2.0</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script src="js/intro-enhanced.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

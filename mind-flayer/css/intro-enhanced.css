@@ -1,0 +1,134 @@
+/* ===================================
+   ENHANCED INTRO - ELEVEN VS VECNA
+   8-second sequence, blue left / red right
+   =================================== */
+
+.intro-container {
+    background: #000000 !important;
+}
+
+/* Split background: blue tint left, red tint right */
+.intro-container .particles-bg {
+    background: 
+        linear-gradient(to right, rgba(74, 158, 255, 0.15) 0%, transparent 50%, transparent 50%, rgba(255, 71, 87, 0.15) 100%),
+        radial-gradient(circle at 50% 50%, #1a0033 0%, #000000 50%);
+}
+
+/* Subtle grid (upside down reference) */
+.intro-container .particles-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.intro-container.phase-grid .particles-bg::after {
+    opacity: 1;
+    animation: gridFade 1s ease;
+}
+
+@keyframes gridFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Phase-based character visibility */
+.intro-container .stranger-battle .character.eleven {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 0.6s ease, transform 0.8s ease;
+}
+
+.intro-container.phase-eleven .stranger-battle .character.eleven {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.intro-container .stranger-battle .character.vecna {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 0.6s ease, transform 0.8s ease;
+}
+
+.intro-container.phase-vecna .stranger-battle .character.vecna {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Beams: hidden until phase-beams */
+.intro-container .power-beam {
+    opacity: 0;
+    width: 0;
+    transition: opacity 0.4s ease, width 0.6s ease;
+}
+
+.intro-container.phase-beams .power-beam {
+    opacity: 0.9;
+}
+
+.intro-container.phase-beams .power-beam.eleven-beam {
+    width: 300px;
+}
+
+.intro-container.phase-beams .power-beam.vecna-beam {
+    width: 300px;
+}
+
+/* Energy clash: visible in phase-clash */
+.intro-container .energy-clash {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.intro-container.phase-clash .energy-clash {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Logo: visible in phase-logo */
+.intro-container .logo-transition {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.intro-container.phase-logo .logo-transition {
+    opacity: 1;
+}
+
+/* Skip hint */
+.intro-skip-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.05em;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.intro-container.phase-grid .intro-skip-hint {
+    opacity: 1;
+}
+
+/* Mobile: stacked layout */
+@media (max-width: 768px) {
+    .stranger-battle {
+        flex-direction: column;
+        height: auto;
+        gap: 2rem;
+    }
+    
+    .intro-container.phase-eleven .stranger-battle .character.eleven,
+    .intro-container.phase-vecna .stranger-battle .character.vecna {
+        transform: translateY(0);
+    }
+}

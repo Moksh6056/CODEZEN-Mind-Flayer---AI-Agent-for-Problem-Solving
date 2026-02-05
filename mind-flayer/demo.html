@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Analysis Demo - Mind Flayer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/demo.css">
+</head>
+<body class="demo-page">
+    <div class="demo-banner" aria-live="polite">
+        <i class="fas fa-play-circle"></i>
+        <span>DEMO MODE</span>
+    </div>
+
+    <!-- Step 1: Introduction -->
+    <div class="demo-step demo-intro active" id="stepIntro" data-step="1">
+        <div class="demo-intro-card">
+            <h1>Welcome to Code Analysis Demo!</h1>
+            <p class="demo-intro-sub">We'll walk you through analyzing a sample payment processing module.</p>
+            <p>You'll see how our AI agents:</p>
+            <ul>
+                <li>Review architecture</li>
+                <li>Find security issues</li>
+                <li>Suggest optimizations</li>
+            </ul>
+            <div class="demo-intro-actions">
+                <button type="button" class="btn-primary btn-lg" id="startDemoBtn">
+                    <i class="fas fa-play"></i> Start Demo
+                </button>
+                <button type="button" class="btn-secondary" id="skipIntroBtn">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2 & 3: Mock Analysis Interface -->
+    <div class="demo-step demo-analysis" id="stepAnalysis" data-step="2">
+        <div class="demo-analysis-layout">
+            <aside class="demo-panel demo-agents-panel">
+                <h3>Agent Network</h3>
+                <p class="demo-tooltip" id="tooltipAgents">👈 Watch the agent network - each node represents a specialized AI agent</p>
+                <div class="agent-nodes" id="agentNodes">
+                    <div class="agent-node" data-agent="researcher"><i class="fas fa-search"></i><span>Researcher</span></div>
+                    <div class="agent-node" data-agent="security"><i class="fas fa-shield-alt"></i><span>Security</span></div>
+                    <div class="agent-node" data-agent="performance"><i class="fas fa-tachometer-alt"></i><span>Performance</span></div>
+                    <div class="agent-node" data-agent="critic"><i class="fas fa-balance-scale"></i><span>Critic</span></div>
+                    <div class="agent-node" data-agent="synthesizer"><i class="fas fa-brain"></i><span>Synthesizer</span></div>
+                </div>
+            </aside>
+            <section class="demo-panel demo-conversation-panel">
+                <h3>Conversation Stream</h3>
+                <p class="demo-tooltip" id="tooltipConversation">👉 Agents communicate here in real-time, debating the best approach. This usually takes 2–3 minutes; we're showing a quick preview!</p>
+                <div class="conversation-stream" id="conversationStream">
+                    <!-- Messages appended by JS -->
+                </div>
+            </section>
+            <aside class="demo-panel demo-insights-panel">
+                <h3>Insights Panel</h3>
+                <p class="demo-tooltip" id="tooltipInsights">📊 Key insights appear here as agents discover them</p>
+                <div class="insights-list" id="insightsList">
+                    <!-- Insights appended by JS -->
+                </div>
+            </aside>
+        </div>
+        <div class="demo-controls">
+            <button type="button" class="demo-ctrl" id="demoPauseBtn" title="Pause"><i class="fas fa-pause"></i> Pause</button>
+            <button type="button" class="demo-ctrl" id="demoSpeedBtn" title="Speed">Speed: 1x</button>
+            <button type="button" class="demo-ctrl" id="demoSkipBtn" title="Skip to Results">Skip to Results</button>
+            <button type="button" class="demo-ctrl demo-ctrl-exit" id="demoExitBtn" title="Exit Demo"><i class="fas fa-times"></i> Exit</button>
+        </div>
+        <div class="demo-progress" aria-label="Demo progress">
+            <span class="demo-progress-label">Step <span id="currentStepNum">2</span> of 4</span>
+            <div class="demo-progress-bar"><div class="demo-progress-fill" id="demoProgressFill"></div></div>
+        </div>
+    </div>
+
+    <!-- Step 4: Results -->
+    <div class="demo-step demo-results" id="stepResults" data-step="3">
+        <div class="demo-results-card">
+            <h1>Analysis Complete</h1>
+            <section class="results-summary">
+                <h2>Executive Summary</h2>
+                <ul class="results-checklist">
+                    <li><i class="fas fa-check-circle success"></i> 3 Security Issues (1 Critical, 2 Medium)</li>
+                    <li><i class="fas fa-check-circle success"></i> 2 Performance Optimizations</li>
+                    <li><i class="fas fa-check-circle success"></i> 1 Architecture Recommendation</li>
+                    <li><i class="fas fa-check-circle success"></i> Code Quality Score: 7.2/10</li>
+                </ul>
+            </section>
+            <section class="results-recommendations">
+                <h2>Top Recommendations</h2>
+                <div class="recommendation critical"><strong>[Critical]</strong> Fix SQL injection vulnerability (line 234)</div>
+                <div class="recommendation high"><strong>[High]</strong> Implement batch database queries</div>
+                <div class="recommendation medium"><strong>[Medium]</strong> Refactor payment processor class</div>
+            </section>
+            <div class="demo-results-actions">
+                <button type="button" class="btn-primary" id="viewFullReportBtn">View Full Report</button>
+                <button type="button" class="btn-secondary" id="startOwnAnalysisBtn">Start Your Own Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 5: Complete -->
+    <div class="demo-step demo-complete" id="stepComplete" data-step="4">
+        <div class="demo-complete-card">
+            <h1>Demo Complete!</h1>
+            <p>Ready to analyze your own code?</p>
+            <div class="demo-complete-actions">
+                <a href="analysis.html?template=code" class="btn-primary btn-lg"><i class="fas fa-rocket"></i> Start My Analysis</a>
+                <button type="button" class="btn-secondary" id="replayDemoBtn"><i class="fas fa-redo"></i> Replay Demo</button>
+                <a href="dashboard.html" class="btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/demo.js"></script>
+</body>
+</html>
